@@ -3,7 +3,8 @@ import Notes from "./Notes";
 import AddNote from "./AddNote";
 import { useLocation } from "react-router-dom";
 
-const Home = () => {
+const Home = (props) => {
+    const showAlert = props.showAlert;
     const location = useLocation();
     
     return (
@@ -12,11 +13,12 @@ const Home = () => {
                 initialTitle={new URLSearchParams(location.search).get('title')}
                 initialDescription={new URLSearchParams(location.search).get('description')}
                 initialTag={new URLSearchParams(location.search).get('tag')}
+                showAlert={showAlert}
             />
             <hr />
             <div className="container my-3">
                 <h2>Your Notes:</h2>
-            <Notes/>
+            <Notes showAlert={showAlert}/>
             </div>
         </div>
     )

@@ -1,4 +1,3 @@
-import React from 'react'
 import { useContext } from 'react'
 import NoteContext from '../context/notes/NoteContext'
 
@@ -19,7 +18,7 @@ const Noteitem = (props) => {
             ></i>
             <i 
               className="fa-solid fa-trash mx-2" 
-              onClick={() => { deleteNote(notes._id) }}
+              onClick={() => { deleteNote(notes._id) ; props.showAlert("Deleted Successfully", "success") }}
               style={{cursor: 'pointer'}}
             ></i>
           </div>

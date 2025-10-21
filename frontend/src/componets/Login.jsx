@@ -2,7 +2,7 @@ import { useNavigate  } from 'react-router-dom';
 import { useState } from 'react'
 import React from 'react'
 
-const Login = () => {
+const Login = (props) => {
 
     const [formData, setFormData] = useState({email : "", password : ""});
     let navigate  = useNavigate();
@@ -26,6 +26,7 @@ const Login = () => {
             
             if (response.ok) {
                 console.log("Login successful!");
+                props.showAlert("Login successful!", "success");
                 navigate("/");
                 // Save the authentication token
                 if (json.authToken || json.token) {
@@ -33,11 +34,12 @@ const Login = () => {
                     console.log("Token saved successfully");
                 }
             } else {
-                alert("Invalid Credentials");
+                props.showAlert(json.message || json.error, "danger");
                 console.log("Login failed:", json.message || json.error);
             }
             
         } catch (error) {
+            props.showAlert("Something went wrong", "danger");
             console.log("Error In Logging : ", error);
         }
     }

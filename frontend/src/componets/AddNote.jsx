@@ -1,5 +1,4 @@
 import { useState  } from 'react';
-import React from 'react'
 import { useContext } from 'react'
 import NoteContext from '../context/notes/NoteContext'
 
@@ -11,6 +10,7 @@ const AddNote = (props) => {
     const handleClick = (e)=>{
       e.preventDefault();
       addNote(note.title,note.description,note.tag);
+      props.showAlert("Added Successfully", "success");
       setNote({title:"", description:"", tag:""});
     }
     const onChange = (e)=>{

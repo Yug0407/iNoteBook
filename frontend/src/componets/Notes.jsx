@@ -3,9 +3,9 @@ import NoteContext from "../context/notes/NoteContext.js"
 import Noteitem from './Noteitem.jsx';
 
 
-const Notes = () => {
+const Notes = (props) => {
     const context = useContext(NoteContext);
-    const {notes , getNote , editNote} = context ;
+    const {notes , getNote, editNote} = context ;
 
     useEffect(() => {
       getNote();
@@ -34,10 +34,12 @@ const Notes = () => {
         
         if (!currentNoteId) {
             console.error("No note ID selected for editing");
+            props.showAlert("No note ID selected for editing", "danger");
             return;
         }
         
         console.log("Updating the Note", note, "with ID:", currentNoteId);
+        props.showAlert("Updated Successfully", "success");
         editNote(currentNoteId, note.etitle, note.edescription, note.etag);
         
         // Reset with guaranteed string values
@@ -90,7 +92,7 @@ const Notes = () => {
       </div>
       <div className=" container row my-3">
         {notes.map((notes,index)=>{
-          return <Noteitem key = {notes._id} updateNote={updateNote} notes={notes}/>
+          return <Noteitem key = {notes._id} updateNote={updateNote} notes={notes} showAlert={props.showAlert}/>
         })}
       </div>
     </div>

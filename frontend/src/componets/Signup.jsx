@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import React, { useState } from 'react'
 
 
-const Signup = () => {
+const Signup = (props) => {
     const [formData, setFormData] = React.useState({
         name : "",
         email : "",
@@ -12,13 +12,14 @@ const Signup = () => {
     const [loading , setLoading] = useState(false);
     let navigate  = useNavigate();
 
+
 const handleSubmit = async (e) => {
         try {
             e.preventDefault();
             setLoading(true);
             
             if(formData.password !== formData.cpassword){
-                alert("Password and Confirm Password should be same");
+                props.showAlert("Password And Confirm Password Must be Same", "danger")
                 setLoading(false);
                 return;
             }
@@ -38,6 +39,7 @@ const handleSubmit = async (e) => {
             
             if (response.ok) {
                 console.log("SignUp successful!");
+                props.showAlert("Account Created Successfully", "success");
                 navigate("/");
                 // Save the authentication token
                 if (json.authToken || json.token) {
@@ -45,12 +47,13 @@ const handleSubmit = async (e) => {
                     console.log("Token saved successfully");
                 }
             } else {
-                alert("Invalid Credentials");
+                props.showAlert(json.message || json.error, "danger");
                 console.log("SignUp failed:", json.message || json.error);
             }
             
         } catch (error) {
             console.log("Error In Signuping : ", error);
+            props.showAlert("Something went wrong", "danger");
         }finally{
             setLoading(false);
             setFormData({name : "", email : "", password : "", cpassword : ""})
